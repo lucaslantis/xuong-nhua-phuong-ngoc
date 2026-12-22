@@ -1,0 +1,58 @@
+# WEBSITE XƯỞNG NHỰA PHƯƠNG NGỌC
+
+Trang web tĩnh giới thiệu sản phẩm và nhận báo giá sỉ cho **Xưởng Nhựa Phương Ngọc**, cấu trúc sẵn sàng triển khai trực tiếp trên **Cloudflare Pages** (thư mục xuất bản: `public/`).
+
+---
+
+## 📍 THÔNG TIN HIỂN THỊ TRÊN WEBSITE
+- **Tên cơ sở:** Xưởng Nhựa Phương Ngọc
+- **Địa chỉ xưởng:** 711 Lê Đình Chi, Ấp 14, Xã Bình Lợi, TP. Hồ Chí Minh
+- **Hotline & Zalo:** **0909 040 288**
+- **Phương thức bán hàng:** **Chuyên bán sỉ số lượng lớn theo kg (KHÔNG BÁN LẺ)**.
+- **Phương thức vận chuyển:** **Gửi hàng qua chành xe, xe tải liên tỉnh toàn quốc (KHÔNG GỬI BƯU ĐIỆN)**.
+- **3 Dòng sản phẩm chủ lực:**
+  1. **Túi Lưới Trái Cây & Nông Sản** (Đựng bưởi da xanh, cam, quýt, dưa, hành tỏi, lan...)
+  2. **Ống Lưới Mắt Cáo Bọc Trái Cây** (Bọc dưa lưới, xoài, đu đủ, thanh long chống dập trầy)
+  3. **Bộ Nút Khóa Rút & Quai Xách Nhựa** (Nút chụp kẹp đáy + quai rút khóa răng cưa dẻo dai)
+- **Kết nối Zalo có nút sao chép dự phòng:** Popup Zalo hiển thị rõ số **0909 040 288**, nút gọi trực tiếp, nút mở Zalo kèm tin nhắn, nút **Sao chép nội dung báo giá** 1 chạm (khi có chọn sản phẩm/báo giá) và nút sao chép số điện thoại.
+- **Pháp lý tại chân trang (Footer):**
+  > *Đã đăng ký kinh doanh đầy đủ • Mã số ĐKKD: 082167000400*
+
+---
+
+## 🛠️ QUY TRÌNH CẬP NHẬT QUY CÁCH & TRIỂN KHAI (CLOUDFLARE PAGES)
+
+Website sử dụng kiến trúc tĩnh thuần (không trang admin, không `localStorage`). Mọi dữ liệu bảng quy cách và danh sách sản phẩm trong mục báo giá đều lấy trực tiếp từ một nguồn duy nhất: `public/js/specs-data.js`.
+
+1. Mở file `public/js/specs-data.js` và chỉnh sửa các mục trong `DEFAULT_SPECS_DATA` (tên, kích thước, màu sắc, tải trọng, ứng dụng, đóng gói, hoặc `priceNote` — mặc định `"Báo giá sỉ qua Zalo"`).
+2. Commit và push thay đổi lên nhánh `main` trên GitHub.
+3. Cloudflare Pages tự động triển khai lại thư mục `public/`.
+
+> **Lưu ý trước khi mở tên miền chính thức:** Thay thế `https://YOUR-DOMAIN.com` bằng tên miền `.com` thực tế trong `public/index.html`, `public/robots.txt`, và `public/sitemap.xml`.
+
+---
+
+## 📁 CẤU TRÚC THƯ MỤC DỰ ÁN
+```
+D:\xuong-nhua-phuong-ngoc\
+├── README.md                         # Hướng dẫn dự án (không public)
+├── GEMINI.md                         # Quy tắc dự án (không public)
+├── STATE.md                          # Trạng thái & danh sách việc trước khi go-live (không public)
+├── .gitignore
+├── .geminiignore
+├── .antigravityignore
+└── public/                           # Thư mục triển khai Cloudflare Pages
+    ├── index.html                    # Trang bán hàng sỉ chính
+    ├── robots.txt                    # Cấu hình bot tìm kiếm
+    ├── sitemap.xml                   # Sơ đồ trang web
+    ├── css/
+    │   └── style.css                 # Giao diện & responsive
+    ├── js/
+    │   ├── specs-data.js             # Nguồn dữ liệu quy cách duy nhất
+    │   └── main.js                   # Render bảng, bộ chọn báo giá & modal Zalo
+    └── assets/
+        └── images/
+            ├── tui-luoi-kem-khoa.jpg
+            ├── tui-luoi-nhieu-mau.jpg
+            └── luoi-boc-trai-cay.jpg
+```

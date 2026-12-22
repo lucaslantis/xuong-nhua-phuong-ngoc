@@ -1,0 +1,4 @@
+public/assets/images/
+.git/
+.backup_*/
+*_backup_*/

@@ -1,0 +1,18 @@
+# Backups
+.backup_*/
+*_backup_*/
+*.bak
+
+# OS & Editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+
+# Local secrets & scratch
+.env
+.env.*
+.handoffs/
+.vercel/
+node_modules/
