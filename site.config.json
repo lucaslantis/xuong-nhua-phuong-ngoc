@@ -1,0 +1,61 @@
+{
+  "SITE_URL": "https://tuiluoipn.com",
+  "INDEXABLE": true,
+  "NAP": {
+    "name": "Xưởng Nhựa Phương Ngọc",
+    "shortName": "Phương Ngọc (PN)",
+    "address": "711 Lê Đình Chi, Ấp 14, Xã Bình Lợi, Bình Chánh, TP.HCM",
+    "streetAddress": "711 Lê Đình Chi, Ấp 14, Xã Bình Lợi",
+    "addressLocality": "Bình Chánh",
+    "addressRegion": "TP. Hồ Chí Minh",
+    "addressCountry": "VN",
+    "phoneDisplay": "0909 040 288",
+    "phoneE164": "+84909040288",
+    "dkkd": "082167000400",
+    "hours": "07:00 – 18:00 (T2–CN)"
+  },
+  "ROUTES": [
+    {
+      "path": "/",
+      "file": "public/index.html",
+      "changefreq": "weekly",
+      "priority": "1.0"
+    },
+    {
+      "path": "/tui-luoi-nhua-dung-thuc-pham/",
+      "file": "public/tui-luoi-nhua-dung-thuc-pham/index.html",
+      "changefreq": "monthly",
+      "priority": "0.9"
+    },
+    {
+      "path": "/tui-luoi-boc-trai-cay-nong-san/",
+      "file": "public/tui-luoi-boc-trai-cay-nong-san/index.html",
+      "changefreq": "monthly",
+      "priority": "0.9"
+    },
+    {
+      "path": "/tui-luoi-nhua-gia-si-tphcm/",
+      "file": "public/tui-luoi-nhua-gia-si-tphcm/index.html",
+      "changefreq": "monthly",
+      "priority": "0.9"
+    },
+    {
+      "path": "/tui-luoi-nguyen-cuon/",
+      "file": "public/tui-luoi-nguyen-cuon/index.html",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/khoa-cai-tui-luoi/",
+      "file": "public/khoa-cai-tui-luoi/index.html",
+      "changefreq": "monthly",
+      "priority": "0.8"
+    },
+    {
+      "path": "/bang-size-tui-luoi-nhua/",
+      "file": "public/bang-size-tui-luoi-nhua/index.html",
+      "changefreq": "weekly",
+      "priority": "0.9"
+    }
+  ]
+}

@@ -11,6 +11,24 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+/tui-luoi-nhua-dung-thuc-pham/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tui-luoi-boc-trai-cay-nong-san/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tui-luoi-nhua-gia-si-tphcm/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/tui-luoi-nguyen-cuon/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/khoa-cai-tui-luoi/*
+  Cache-Control: public, max-age=0, must-revalidate
+
+/bang-size-tui-luoi-nhua/*
+  Cache-Control: public, max-age=0, must-revalidate
+
 /js/*
   Cache-Control: public, max-age=300, stale-while-revalidate=600
 
