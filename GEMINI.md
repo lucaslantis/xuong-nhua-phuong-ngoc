@@ -12,9 +12,10 @@
 - Always render dynamic data with `textContent` / DOM nodes (never `innerHTML` interpolation).
 - Keep the Zalo modal 1-click "Sao chép nội dung báo giá" fallback working alongside the `?text=` link.
 
-## Repository Layout & Deploy
-- `public/` is the Cloudflare Pages publish directory (`index.html`, `css/`, `js/`, `assets/`, `robots.txt`, `sitemap.xml`).
-- Keep `README.md`, `GEMINI.md`, `STATE.md`, `MOBILE_PROMPTS.md`, ignore files, and backups at repo root (never inside `public/`).
+## Repository Layout, Deploy & Commands
+- `public/` is the Cloudflare Workers Static Assets publish directory (`wrangler.jsonc` -> `./public`: `index.html`, `_headers`, `css/`, `js/`, `assets/`, `robots.txt`, `sitemap.xml`).
+- Keep `README.md`, `GEMINI.md`, `STATE.md`, `MOBILE_PROMPTS.md`, `HANDOFF_NOTE.md`, `wrangler.jsonc`, ignore files, and backups at repo root (never inside `public/`).
 - Do not modify binary product images in `public/assets/images/` unless explicitly requested.
-- Update workflow: edit `public/js/specs-data.js` → push to `main` → Cloudflare Pages auto-deploys `public/`.
+- Avoid `alert()` / `prompt()` in frontend JS (often suppressed by Zalo/Facebook in-app WebViews); use inline DOM feedback instead.
+- Update workflow: edit `public/js/specs-data.js` → verify `node --check public/js/specs-data.js` & `python -B scripts/map_repo.py` → push to `main` → Cloudflare Workers auto-deploys `./public`.
 - Mobile quick prompts & model picks: see `MOBILE_PROMPTS.md` at repo root (safe to commit to the private repo).

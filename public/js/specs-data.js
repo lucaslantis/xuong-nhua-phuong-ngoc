@@ -5,7 +5,7 @@
 // 1. Sửa trực tiếp file này (public/js/specs-data.js).
 // 2. Có thể cập nhật priceNote khi muốn hiển thị khoảng giá tham khảo
 //    (mặc định: "Báo giá sỉ qua Zalo").
-// 3. Push lên nhánh main -> Cloudflare Pages tự động triển khai.
+// 3. Push lên nhánh main -> Cloudflare Workers (wrangler.jsonc) tự động triển khai.
 // ===================================================================
 
 const DEFAULT_SPECS_DATA = [

@@ -2,7 +2,7 @@
 Updated: 2026-12-22
 
 ## Where We Left Off
-- **Local repo:** `D:\xuong-nhua-phuong-ngoc`
+- **Local repo:** `D:\antigrav\xuong-nhua-phuong-ngoc`
 - **Private GitHub:** `https://github.com/lucaslantis/xuong-nhua-phuong-ngoc` (`main` pushed; commits `6d88d33` → `3d96da3`)
 - **Publish dir:** `public/` (root docs `GEMINI.md`, `STATE.md`, `README.md`, `MOBILE_PROMPTS.md`, `HANDOFF_NOTE.md` stay private outside `public/`).
 - **Backup folder:** `.backup_20261222_1519` (ignored by `.gitignore`; safe to delete once the Worker deploy is live).

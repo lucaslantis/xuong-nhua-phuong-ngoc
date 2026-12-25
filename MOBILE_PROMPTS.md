@@ -45,11 +45,11 @@ Update STATE.md Dead Ends with what failed and why the fix worked (tried X -> fa
 
 ### Before Pushing to `main` (Quick Sanity Check)
 ```text
-Check public/ only: confirm 0 references to admin.html, admin.js, localStorage, innerHTML, or hardcoded PIN; confirm all local href/src resolve; confirm no internal docs (.md, backups) are inside public/. Terse PASS/FAIL list only.
+Check public/ only: confirm 0 references to admin.html, admin.js, localStorage, innerHTML, alert(, prompt(, or hardcoded PIN; confirm all local href/src resolve; confirm no internal docs (.md, backups) are inside public/. Terse PASS/FAIL list only.
 ```
 
 ## 4. Golden Rules (Don't Break on Mobile)
 - **Never paste secrets/tokens** into prompts.
 - **Retry cap:** If a fix fails twice, stop and ask for diagnosis — don't loop.
-- **Deploy flow:** Edit `public/` → push to `main` on private GitHub repo → Cloudflare Pages auto-deploys in ~20–30s.
+- **Deploy flow:** Edit `public/` → push to `main` on private GitHub repo → Cloudflare Workers (`wrangler.jsonc`) auto-deploys `./public` in ~20–30s.
 - **If a turn drifts:** Hit Stop / Revert right away instead of burning quota.

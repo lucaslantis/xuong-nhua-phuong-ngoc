@@ -13,6 +13,14 @@ desktop.ini
 # Local secrets & scratch
 .env
 .env.*
+.dev.vars
+*.pem
+*.key
 .handoffs/
 .vercel/
+.wrangler/
+.cache/
+__pycache__/
+*.py[cod]
+*.log
 node_modules/

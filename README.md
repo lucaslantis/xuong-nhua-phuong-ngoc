@@ -1,6 +1,6 @@
 # WEBSITE XƯỞNG NHỰA PHƯƠNG NGỌC
 
-Trang web tĩnh giới thiệu sản phẩm và nhận báo giá sỉ cho **Xưởng Nhựa Phương Ngọc**, cấu trúc sẵn sàng triển khai trực tiếp trên **Cloudflare Pages** (thư mục xuất bản: `public/`).
+Trang web tĩnh giới thiệu sản phẩm và nhận báo giá sỉ cho **Xưởng Nhựa Phương Ngọc**, triển khai trực tiếp trên **Cloudflare Workers Static Assets** (`wrangler.jsonc` → thư mục xuất bản: `public/`).
 
 ---
 
@@ -20,13 +20,13 @@ Trang web tĩnh giới thiệu sản phẩm và nhận báo giá sỉ cho **Xư�
 
 ---
 
-## 🛠️ QUY TRÌNH CẬP NHẬT QUY CÁCH & TRIỂN KHAI (CLOUDFLARE PAGES)
+## 🛠️ QUY TRÌNH CẬP NHẬT QUY CÁCH & TRIỂN KHAI (CLOUDFLARE WORKERS)
 
 Website sử dụng kiến trúc tĩnh thuần (không trang admin, không `localStorage`). Mọi dữ liệu bảng quy cách và danh sách sản phẩm trong mục báo giá đều lấy trực tiếp từ một nguồn duy nhất: `public/js/specs-data.js`.
 
 1. Mở file `public/js/specs-data.js` và chỉnh sửa các mục trong `DEFAULT_SPECS_DATA` (tên, kích thước, màu sắc, tải trọng, ứng dụng, đóng gói, hoặc `priceNote` — mặc định `"Báo giá sỉ qua Zalo"`).
 2. Commit và push thay đổi lên nhánh `main` trên GitHub.
-3. Cloudflare Pages tự động triển khai lại thư mục `public/`.
+3. Cloudflare Workers tự động chạy `npx wrangler deploy` và triển khai lại thư mục `public/`.
 
 > **Lưu ý trước khi mở tên miền chính thức:** Thay thế `https://YOUR-DOMAIN.com` bằng tên miền `.com` thực tế trong `public/index.html`, `public/robots.txt`, và `public/sitemap.xml`.
 
@@ -34,15 +34,19 @@ Website sử dụng kiến trúc tĩnh thuần (không trang admin, không `loca
 
 ## 📁 CẤU TRÚC THƯ MỤC DỰ ÁN
 ```
-D:\xuong-nhua-phuong-ngoc\
+D:\antigrav\xuong-nhua-phuong-ngoc\
 ├── README.md                         # Hướng dẫn dự án (không public)
 ├── GEMINI.md                         # Quy tắc dự án (không public)
 ├── STATE.md                          # Trạng thái & danh sách việc trước khi go-live (không public)
+├── MOBILE_PROMPTS.md                 # Lệnh nhanh cho Antigravity Mobile (không public)
+├── HANDOFF_NOTE.md                   # Ghi chú bàn giao phiên (không public)
+├── wrangler.jsonc                    # Cấu hình Cloudflare Workers Static Assets
 ├── .gitignore
 ├── .geminiignore
 ├── .antigravityignore
-└── public/                           # Thư mục triển khai Cloudflare Pages
+└── public/                           # Thư mục triển khai Cloudflare Workers Static Assets
     ├── index.html                    # Trang bán hàng sỉ chính
+    ├── _headers                      # Security & Cache-Control headers
     ├── robots.txt                    # Cấu hình bot tìm kiếm
     ├── sitemap.xml                   # Sơ đồ trang web
     ├── css/

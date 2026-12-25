@@ -1,4 +1,5 @@
+# TODO(pre-launch): Flip Disallow back to "Allow: /" and replace https://YOUR-DOMAIN.com once the real domain is purchased
 User-agent: *
-Allow: /
+Disallow: /
 
-Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
+# Sitemap: https://YOUR-DOMAIN.com/sitemap.xml
