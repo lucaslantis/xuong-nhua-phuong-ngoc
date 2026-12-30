@@ -1,5 +1,5 @@
 # STATE.md — Xưởng Nhựa Phương Ngọc
-> Last updated: 2026-12-30 | Branch: main (CRO + GBP upgrade)
+> Last updated: 2026-12-30 | Branch: main (Industrial spec-sheet redesign + GBP map pin)
 
 ## Overall Goal & Live Counts
 - [Done] Live, indexable 7-page SEO B2B static site in `public/` for `https://tuiluoipn.com` (Option A static-only, deployed via Cloudflare Workers Static Assets `wrangler.jsonc`).
@@ -9,7 +9,7 @@
 - Live counts: 7 HTML routes | 8 JSON-LD blocks | 6 spec rows in `public/js/specs-data.js` | 3 product images | GitHub: private `lucaslantis/xuong-nhua-phuong-ngoc`.
 
 ## Current Focus
-- Shipped B2B CRO & Google Business Profile alignment (`Hộ Kinh Doanh Phương Ngọc 1` / `Cơ Sở Phương Ngọc`, `postalCode: 71818`, `07:30 – 18:00`) to `main` (auto-deploying to `https://tuiluoipn.com`).
+- Completed full-site industrial catalog redesign across all 7 HTML pages + `public/css/style.css` (removed legacy fallback CSS, 0 `impeccable detect` findings) and pinned Google Maps to `CƠ SỞ PHƯƠNG NGỌC` (`ChIJ7eb1177TCjERV1dcGfXuLO0`).
 
 ## Dead Ends & Gotchas
 - `git` commands require `BypassSandbox: true` on Windows due to sandbox access restrictions; `python -B` and `node` run in sandbox.
@@ -20,8 +20,8 @@
 
 ## Exact Next Steps
 1. Verify live auto-deploy on `https://tuiluoipn.com` after Cloudflare Workers Git build completes.
-2. Replace `<!-- TODO_VERIFY -->` Maps comments with exact GBP `CƠ SỞ PHƯƠNG NGỌC` share & embed URLs.
-3. Replace remaining `<!-- TODO_VERIFY -->` comments once workshop confirms QCVN 12-1:2011/BYT filing and roll/lock kg specs.
+2. Replace remaining `<!-- TODO_VERIFY -->` comments once workshop confirms QCVN 12-1:2011/BYT filing and roll/lock kg specs.
+3. Optionally curate & compress real factory photos/videos for `.hero-media-slot`.
 
 ## Recent Milestones
 - 2026-12-22: Refactored into `public/` (Option A static-only), redesigned 2-column sticky-sidebar catalog, and pushed `wrangler.jsonc`.
@@ -29,3 +29,4 @@
 - 2026-12-24: Added staging `noindex`/`Disallow`, CSP, WebView copy fallback, dynamic `#calcColor`, numeric qty+`kg`, and form submit.
 - 2026-12-25: Tagged `pre-seo-upgrade-20261225`, upgraded to 7-page SEO site (`https://tuiluoipn.com`), and updated confirmed starting wholesale reference prices (55k/60k đ/kg).
 - 2026-12-30: Upgraded B2B CRO flow (elevated calculator, crop/kg chips, combo lock, Zalo preview, mobile sticky bar) & synced GBP (`Cơ Sở Phương Ngọc`, `07:30 – 18:00`, `71818`).
+- 2026-12-30: Propagated industrial catalog layout across all 7 pages, removed legacy fallback CSS, pinned GBP map to `CƠ SỞ PHƯƠNG NGỌC`, and reached 0 `impeccable detect` findings.
