@@ -3,16 +3,18 @@
   "INDEXABLE": true,
   "NAP": {
     "name": "Xưởng Nhựa Phương Ngọc",
+    "legalName": "Hộ Kinh Doanh Phương Ngọc 1",
     "shortName": "Phương Ngọc (PN)",
     "address": "711 Lê Đình Chi, Ấp 14, Xã Bình Lợi, Bình Chánh, TP.HCM",
     "streetAddress": "711 Lê Đình Chi, Ấp 14, Xã Bình Lợi",
     "addressLocality": "Bình Chánh",
     "addressRegion": "TP. Hồ Chí Minh",
+    "postalCode": "71818",
     "addressCountry": "VN",
     "phoneDisplay": "0909 040 288",
     "phoneE164": "+84909040288",
     "dkkd": "082167000400",
-    "hours": "07:00 – 18:00 (T2–CN)"
+    "hours": "07:30 – 18:00 (T2–CN)"
   },
   "ROUTES": [
     {

@@ -1,6 +1,6 @@
 # WEBSITE XƯỞNG NHỰA PHƯƠNG NGỌC
 
-Trang web tĩnh giới thiệu sản phẩm và nhận báo giá sỉ cho **Xưởng Nhựa Phương Ngọc**, triển khai trực tiếp trên **Cloudflare Workers Static Assets** (`wrangler.jsonc` → thư mục xuất bản: `public/`).
+Trang web tĩnh 7 trang chuẩn SEO giới thiệu sản phẩm và nhận báo giá sỉ cho **Xưởng Nhựa Phương Ngọc** (`https://tuiluoipn.com`), triển khai trực tiếp trên **Cloudflare Workers Static Assets** (`wrangler.jsonc` → thư mục xuất bản: `public/`).
 
 ---
 
@@ -24,11 +24,9 @@ Trang web tĩnh giới thiệu sản phẩm và nhận báo giá sỉ cho **Xư�
 
 Website sử dụng kiến trúc tĩnh thuần (không trang admin, không `localStorage`). Mọi dữ liệu bảng quy cách và danh sách sản phẩm trong mục báo giá đều lấy trực tiếp từ một nguồn duy nhất: `public/js/specs-data.js`.
 
-1. Mở file `public/js/specs-data.js` và chỉnh sửa các mục trong `DEFAULT_SPECS_DATA` (tên, kích thước, màu sắc, tải trọng, ứng dụng, đóng gói, hoặc `priceNote` — mặc định `"Báo giá sỉ qua Zalo"`).
-2. Commit và push thay đổi lên nhánh `main` trên GitHub.
-3. Cloudflare Workers tự động chạy `npx wrangler deploy` và triển khai lại thư mục `public/`.
-
-> **Lưu ý trước khi mở tên miền chính thức:** Thay thế `https://YOUR-DOMAIN.com` bằng tên miền `.com` thực tế trong `public/index.html`, `public/robots.txt`, và `public/sitemap.xml`.
+1. Mở file `public/js/specs-data.js` và chỉnh sửa các mục trong `DEFAULT_SPECS_DATA` (tên, kích thước, màu sắc, tải trọng, ứng dụng, đóng gói, hoặc `priceNote` — giá sỉ tham khảo `Từ 55.000đ/kg` cho nút khóa và `Từ 60.000đ/kg` cho túi lưới & ống lưới).
+2. Khi cập nhật cấu hình SEO hoặc tên miền trong `site.config.json`, chạy `python -B scripts/sync_seo.py` và kiểm tra bằng `python -B scripts/audit_seo.py`.
+3. Commit và push thay đổi lên nhánh `main` trên GitHub để Cloudflare Workers triển khai lại thư mục `public/` cho `https://tuiluoipn.com`.
 
 ---
 
@@ -41,11 +39,14 @@ D:\antigrav\xuong-nhua-phuong-ngoc\
 ├── MOBILE_PROMPTS.md                 # Lệnh nhanh cho Antigravity Mobile (không public)
 ├── HANDOFF_NOTE.md                   # Ghi chú bàn giao phiên (không public)
 ├── wrangler.jsonc                    # Cấu hình Cloudflare Workers Static Assets
+├── site.config.json                  # Cấu hình SEO & tên miền tập trung (https://tuiluoipn.com)
+├── scripts/                          # sync_seo.py, audit_seo.py, map_repo.py
 ├── .gitignore
 ├── .geminiignore
 ├── .antigravityignore
 └── public/                           # Thư mục triển khai Cloudflare Workers Static Assets
-    ├── index.html                    # Trang bán hàng sỉ chính
+    ├── index.html                    # Trang chủ bán hàng sỉ chính
+    ├── tui-luoi-nhua-dung-thuc-pham/ # Trang SEO sản phẩm (và 5 trang con clean-URL khác)
     ├── _headers                      # Security & Cache-Control headers
     ├── robots.txt                    # Cấu hình bot tìm kiếm
     ├── sitemap.xml                   # Sơ đồ trang web

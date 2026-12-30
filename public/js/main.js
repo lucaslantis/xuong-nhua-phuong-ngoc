@@ -174,6 +174,10 @@ document.addEventListener('DOMContentLoaded', () => {
   // 4. Zalo & Hotline Modal + WebView-Safe Copy Quote Fallback
   const zaloModalClose = document.getElementById('zaloModalClose');
   const zaloDirectLink = document.getElementById('zaloDirectLink');
+  const zaloDirectLabel = document.getElementById('zaloDirectLabel');
+  const zaloQuotePreviewWrap = document.getElementById('zaloQuotePreviewWrap');
+  const zaloQuotePreview = document.getElementById('zaloQuotePreview');
+  const zaloCopyStatus = document.getElementById('zaloCopyStatus');
   const btnCopyPhone = document.getElementById('btnCopyPhone');
   const copyPhoneLabel = document.getElementById('copyPhoneLabel');
   const btnCopyQuote = document.getElementById('btnCopyQuote');
@@ -183,9 +187,25 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const DEFAULT_COPY_PHONE_TEXT = 'Sao Chép Số Điện Thoại (0909 040 288)';
   const DEFAULT_COPY_QUOTE_TEXT = 'Sao chép nội dung báo giá';
+  const DEFAULT_OPEN_ZALO_TEXT = 'Mở Ứng Dụng Zalo Để Nhắn Tin';
+  const COPY_AND_OPEN_ZALO_TEXT = 'Sao Chép & Mở Zalo Nhắn Tin Ngay';
   let currentZaloMessage = '';
   let phoneCopyTimer = null;
   let quoteCopyTimer = null;
+  let statusCopyTimer = null;
+
+  function showZaloCopyStatus(statusText) {
+    if (!zaloCopyStatus) return;
+    zaloCopyStatus.textContent = statusText;
+    zaloCopyStatus.hidden = !statusText;
+    clearTimeout(statusCopyTimer);
+    if (statusText) {
+      statusCopyTimer = setTimeout(() => {
+        zaloCopyStatus.hidden = true;
+        zaloCopyStatus.textContent = '';
+      }, 3000);
+    }
+  }
 
   function showZaloManualCopy(text) {
     if (!zaloFallbackWrap || !zaloFallbackText) return;
@@ -212,11 +232,23 @@ document.addEventListener('DOMContentLoaded', () => {
     lastZaloTrigger = triggerEl || document.activeElement;
     currentZaloMessage = (customMessage || '').trim();
     hideZaloManualCopy();
+    showZaloCopyStatus('');
+
+    if (zaloQuotePreviewWrap && zaloQuotePreview) {
+      zaloQuotePreview.textContent = currentZaloMessage;
+      zaloQuotePreviewWrap.hidden = !currentZaloMessage;
+    }
 
     if (zaloDirectLink) {
       zaloDirectLink.href = currentZaloMessage
         ? `https://zalo.me/${HOTLINE_NUMBER}?text=${encodeURIComponent(currentZaloMessage)}`
         : `https://zalo.me/${HOTLINE_NUMBER}`;
+    }
+
+    if (zaloDirectLabel) {
+      zaloDirectLabel.textContent = currentZaloMessage
+        ? COPY_AND_OPEN_ZALO_TEXT
+        : DEFAULT_OPEN_ZALO_TEXT;
     }
 
     if (btnCopyQuote) {
@@ -234,6 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (zaloModal && zaloModal.classList.contains('active')) {
       zaloModal.classList.remove('active');
       hideZaloManualCopy();
+      showZaloCopyStatus('');
       syncBodyScrollLock();
       if (lastZaloTrigger && typeof lastZaloTrigger.focus === 'function') {
         lastZaloTrigger.focus();
@@ -246,6 +279,27 @@ document.addEventListener('DOMContentLoaded', () => {
   if (zaloModal) {
     zaloModal.addEventListener('click', (e) => {
       if (e.target === zaloModal) closeZaloModal();
+    });
+  }
+
+  if (zaloDirectLink) {
+    zaloDirectLink.addEventListener('click', () => {
+      if (!currentZaloMessage) return;
+      copyTextToClipboard(currentZaloMessage).then(() => {
+        hideZaloManualCopy();
+        showZaloCopyStatus('Đã sao chép nội dung');
+        if (btnCopyQuote) {
+          btnCopyQuote.classList.add('copied');
+          if (copyQuoteLabel) copyQuoteLabel.textContent = '✅ Đã sao chép nội dung báo giá';
+          clearTimeout(quoteCopyTimer);
+          quoteCopyTimer = setTimeout(() => {
+            btnCopyQuote.classList.remove('copied');
+            if (copyQuoteLabel) copyQuoteLabel.textContent = DEFAULT_COPY_QUOTE_TEXT;
+          }, 2500);
+        }
+      }).catch(() => {
+        showZaloManualCopy(currentZaloMessage);
+      });
     });
   }
 
@@ -340,7 +394,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (specsList.length === 0) {
       const emptyTr = document.createElement('tr');
       const emptyTd = document.createElement('td');
-      emptyTd.colSpan = 6;
+      emptyTd.colSpan = 7;
       emptyTd.style.textAlign = 'center';
       emptyTd.style.padding = '20px';
       emptyTd.style.color = '#64748b';
@@ -352,6 +406,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     specsList.forEach(item => {
       const tr = document.createElement('tr');
+      tr.dataset.specId = String(item.id);
 
       const tdName = document.createElement('td');
       const strongName = document.createElement('strong');
@@ -379,7 +434,15 @@ document.addEventListener('DOMContentLoaded', () => {
       const tdPkg = document.createElement('td');
       tdPkg.textContent = item.packaging || '';
 
-      tr.append(tdName, tdLength, tdColors, tdCapacity, tdApp, tdPkg);
+      const tdAction = document.createElement('td');
+      const actionBtn = document.createElement('button');
+      actionBtn.type = 'button';
+      actionBtn.className = 'btn-spec-quote';
+      actionBtn.dataset.specId = String(item.id);
+      actionBtn.textContent = 'Chọn báo giá';
+      tdAction.appendChild(actionBtn);
+
+      tr.append(tdName, tdLength, tdColors, tdCapacity, tdApp, tdPkg, tdAction);
       tbody.appendChild(tr);
     });
   }
@@ -387,11 +450,14 @@ document.addEventListener('DOMContentLoaded', () => {
   renderPublicSpecsTable();
 
   // 6. Quote Calculator (Inline validation safe for Zalo / Messenger WebViews)
+  const calculatorSection = document.getElementById('calculator');
   const calcForm = document.getElementById('calcForm');
   const calcProduct = document.getElementById('calcProduct');
   const calcQuantity = document.getElementById('calcQuantity');
   const calcQuantityError = document.getElementById('calcQuantityError');
   const calcColor = document.getElementById('calcColor');
+  const calcLockAddonWrap = document.getElementById('calcLockAddonWrap');
+  const calcIncludeLock = document.getElementById('calcIncludeLock');
   const calcCustomerName = document.getElementById('calcCustomerName');
   const calcCustomerPhone = document.getElementById('calcCustomerPhone');
   const calcNote = document.getElementById('calcNote');
@@ -399,8 +465,13 @@ document.addEventListener('DOMContentLoaded', () => {
   const sumProduct = document.getElementById('sumProduct');
   const sumQuantity = document.getElementById('sumQuantity');
   const sumColor = document.getElementById('sumColor');
+  const sumLockRow = document.getElementById('sumLockRow');
   const sumPriceNote = document.getElementById('sumPriceNote');
   const btnSendZalo = document.getElementById('btnSendZalo');
+
+  const cropChips = Array.from(document.querySelectorAll('.crop-chip[data-spec-id]'));
+  const qtyChips = Array.from(document.querySelectorAll('.qty-chip[data-qty]'));
+  const specsTableBody = document.getElementById('specsTableBody');
 
   const allSpecOptions = [...specsList, CUSTOM_SPEC_OPTION];
 
@@ -451,7 +522,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  function populateCalcColors() {
+  function populateCalcColors(resetToDefault = false) {
     if (!calcColor) return;
     const selectedId = calcProduct ? calcProduct.value : '';
     const matchedItem = allSpecOptions.find(item => String(item.id) === selectedId);
@@ -468,9 +539,48 @@ document.addEventListener('DOMContentLoaded', () => {
       calcColor.appendChild(opt);
     });
 
-    if (previousValue && colorsToRender.includes(previousValue)) {
+    if (!resetToDefault && previousValue && colorsToRender.includes(previousValue)) {
       calcColor.value = previousValue;
+    } else if (colorsToRender.length > 0) {
+      calcColor.value = colorsToRender[0];
     }
+  }
+
+  function isLockProductSelected() {
+    return Boolean(calcProduct && calcProduct.value === '6');
+  }
+
+  function syncLockAddonVisibility() {
+    const hideLockAddon = isLockProductSelected();
+    if (calcLockAddonWrap) {
+      calcLockAddonWrap.hidden = hideLockAddon;
+    }
+    if (hideLockAddon && calcIncludeLock) {
+      calcIncludeLock.checked = false;
+    }
+  }
+
+  function syncSpecSelectionUI(specId) {
+    cropChips.forEach(chip => {
+      const isActive = chip.dataset.specId === specId;
+      chip.classList.toggle('active', isActive);
+      chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+    });
+
+    if (specsTableBody) {
+      specsTableBody.querySelectorAll('tr[data-spec-id]').forEach(row => {
+        row.classList.toggle('is-selected-row', row.dataset.specId === specId);
+      });
+    }
+  }
+
+  function syncQtyChipState() {
+    const normalizedVal = calcQuantity ? calcQuantity.value.trim().toLowerCase() : '';
+    qtyChips.forEach(chip => {
+      const isMatch = normalizedVal !== '' && (chip.dataset.qty || '').toLowerCase() === normalizedVal;
+      chip.classList.toggle('active', isMatch);
+      chip.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
   }
 
   function updateCalcSummary() {
@@ -497,6 +607,34 @@ document.addEventListener('DOMContentLoaded', () => {
     if (sumColor && calcColor && calcColor.selectedIndex >= 0) {
       sumColor.textContent = calcColor.options[calcColor.selectedIndex].textContent;
     }
+    if (sumLockRow) {
+      const includeLock = Boolean(calcIncludeLock && calcIncludeLock.checked && !isLockProductSelected());
+      sumLockRow.hidden = !includeLock;
+    }
+  }
+
+  function selectSpecForQuote(specId, { scroll = true, focusQty = true } = {}) {
+    if (!calcProduct) return;
+    const idStr = String(specId);
+    const hasOption = Array.from(calcProduct.options).some(opt => opt.value === idStr);
+    if (!hasOption) return;
+
+    calcProduct.value = idStr;
+    populateCalcColors(true);
+    syncLockAddonVisibility();
+    syncSpecSelectionUI(idStr);
+    updateCalcSummary();
+
+    if (scroll && calculatorSection) {
+      calculatorSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    if (focusQty && calcQuantity) {
+      try {
+        calcQuantity.focus({ preventScroll: true });
+      } catch (_) {
+        // Older WebViews may not support focus options
+      }
+    }
   }
 
   function handleQuoteSubmit(e) {
@@ -509,6 +647,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const color = calcColor && calcColor.selectedIndex >= 0
       ? calcColor.options[calcColor.selectedIndex].textContent
       : '';
+    const includeLock = Boolean(calcIncludeLock && calcIncludeLock.checked && !isLockProductSelected());
     const name = calcCustomerName ? calcCustomerName.value.trim() : '';
     const phone = calcCustomerPhone ? calcCustomerPhone.value.trim() : '';
     const note = calcNote ? calcNote.value.trim() : '';
@@ -526,6 +665,9 @@ document.addEventListener('DOMContentLoaded', () => {
     message += `- Sản phẩm: ${product}\n`;
     message += `- Màu sắc: ${color}\n`;
     message += `- Số lượng dự kiến: ${parsedQty.formatted}\n`;
+    if (includeLock) {
+      message += `- Kèm phụ kiện: Bộ khóa rút & quai xách nhựa (từ 55.000đ/kg)\n`;
+    }
     if (name) message += `- Họ tên khách: ${name}\n`;
     if (phone) message += `- Số điện thoại: ${phone}\n`;
     if (note) message += `- Ghi chú thêm: ${note}\n`;
@@ -535,16 +677,51 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   populateCalcProducts();
-  populateCalcColors();
+  populateCalcColors(true);
+  syncLockAddonVisibility();
+  if (calcProduct) syncSpecSelectionUI(calcProduct.value);
+  syncQtyChipState();
   updateCalcSummary();
+
+  cropChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      selectSpecForQuote(chip.dataset.specId, { scroll: true, focusQty: true });
+    });
+  });
+
+  if (specsTableBody) {
+    specsTableBody.addEventListener('click', (e) => {
+      const btn = e.target.closest('.btn-spec-quote[data-spec-id]');
+      if (!btn) return;
+      selectSpecForQuote(btn.dataset.specId, { scroll: true, focusQty: true });
+    });
+  }
+
+  qtyChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      if (!calcQuantity) return;
+      calcQuantity.value = chip.dataset.qty || '';
+      setQuantityValidationError(false);
+      syncQtyChipState();
+      updateCalcSummary();
+    });
+  });
 
   if (calcProduct) {
     calcProduct.addEventListener('change', () => {
-      populateCalcColors();
+      populateCalcColors(true);
+      syncLockAddonVisibility();
+      syncSpecSelectionUI(calcProduct.value);
       updateCalcSummary();
     });
   }
-  if (calcQuantity) calcQuantity.addEventListener('input', updateCalcSummary);
+  if (calcQuantity) {
+    calcQuantity.addEventListener('input', () => {
+      syncQtyChipState();
+      updateCalcSummary();
+    });
+  }
   if (calcColor) calcColor.addEventListener('change', updateCalcSummary);
+  if (calcIncludeLock) calcIncludeLock.addEventListener('change', updateCalcSummary);
   if (calcForm) calcForm.addEventListener('submit', handleQuoteSubmit);
 });
